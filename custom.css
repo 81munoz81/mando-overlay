@@ -1,0 +1,216 @@
+/*
+  Skin personalizado "Crystal Neon" para GamepadViewer (gamepadviewer.com)
+  v2 - coordenadas verificadas y corregidas con precision de pixel.
+
+  CÓMO SE USA:
+  1. Sube toda la carpeta (custom.css + assets/) a GitHub Pages (o cualquier hosting).
+  2. Construye la URL así:
+     https://gamepadviewer.com/?p=1&css=https://TU-USUARIO.github.io/TU-REPO/custom.css
+  3. Pega esa URL en una fuente "Navegador" (Browser Source) de OBS.
+     Ancho: 1536   Alto: 1024   (esto es fijo, no se auto-escala en el navegador,
+     por eso hace falta hacer zoom-out para verlo entero probándolo en Chrome;
+     en OBS no pasa nada, la fuente captura los 1536x1024 completos igual)
+*/
+
+.controller.custom {
+  position: relative;
+  width: 1536px;
+  height: 1024px;
+  background: url(assets/body.png) no-repeat;
+  background-size: contain;
+}
+
+.custom.disconnected {
+  background: url(assets/body.png) no-repeat;
+  background-size: contain;
+  opacity: 0.35;
+}
+.custom.disconnected div {
+  display: none;
+}
+
+/* ---------- STICKS ---------- */
+.custom .sticks {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.custom .stick {
+  position: absolute;
+  background-repeat: no-repeat;
+  background-size: contain;
+}
+.custom .stick::after {
+  content: "";
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background-repeat: no-repeat;
+  background-size: contain;
+  opacity: 0;
+  transition: opacity 0.05s linear;
+}
+.custom .stick.pressed::after {
+  opacity: 1;
+}
+
+.custom .stick.left {
+  top: 150px;
+  left: 200px;
+  width: 224px;
+  height: 224px;
+  background-image: url(assets/stick.png);
+}
+.custom .stick.left::after { background-image: url(assets/stick-pressed.png); }
+
+.custom .stick.right {
+  top: 349px;
+  left: 824px;
+  width: 252px;
+  height: 252px;
+  background-image: url(assets/rstick.png);
+}
+.custom .stick.right::after { background-image: url(assets/rstick-pressed.png); }
+
+/* ---------- DPAD ---------- */
+.custom .dpad {
+  position: absolute;
+  top: 415px;
+  left: 470px;
+  width: 224px;
+  height: 224px;
+}
+.custom .face {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 224px;
+  height: 224px;
+  background: url(assets/dpad.png) no-repeat;
+  background-size: contain;
+}
+.custom .face::after {
+  content: "";
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: url(assets/dpad-pressed.png) no-repeat;
+  background-size: contain;
+  opacity: 0;
+}
+.custom .face.pressed::after {
+  opacity: 1;
+}
+
+/* ---------- BOTONES A B X Y ---------- */
+.custom .abxy {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+.custom .button {
+  position: absolute;
+  width: 100px;
+  height: 100px;
+}
+.custom .button::after {
+  content: "";
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  opacity: 0;
+  background-size: contain;
+  background-repeat: no-repeat;
+}
+.custom .button.pressed::after {
+  opacity: 1;
+}
+
+.custom .a {
+  top: 260px;
+  left: 1050px;
+  background: url(assets/a.png) no-repeat;
+  background-size: contain;
+}
+.custom .a::after { background-image: url(assets/a-pressed.png); }
+
+.custom .b {
+  top: 185px;
+  left: 1150px;
+  background: url(assets/b.png) no-repeat;
+  background-size: contain;
+}
+.custom .b::after { background-image: url(assets/b-pressed.png); }
+
+.custom .x {
+  top: 185px;
+  left: 950px;
+  background: url(assets/x.png) no-repeat;
+  background-size: contain;
+}
+.custom .x::after { background-image: url(assets/x-pressed.png); }
+
+.custom .y {
+  top: 110px;
+  left: 1050px;
+  background: url(assets/y.png) no-repeat;
+  background-size: contain;
+}
+.custom .y::after { background-image: url(assets/y-pressed.png); }
+
+/* ---------- BACK (view) / START (menu) ---------- */
+.custom .arrows {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+.custom .back,
+.custom .start {
+  position: absolute;
+  width: 70px;
+  height: 70px;
+  background-size: contain;
+  background-repeat: no-repeat;
+}
+.custom .back::after,
+.custom .start::after {
+  content: "";
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background-size: contain;
+  background-repeat: no-repeat;
+  opacity: 0;
+}
+.custom .back.pressed::after,
+.custom .start.pressed::after {
+  opacity: 1;
+}
+
+.custom .back {
+  top: 255px;
+  left: 545px;
+  background-image: url(assets/view.png);
+}
+.custom .back::after { background-image: url(assets/view-pressed.png); }
+
+.custom .start {
+  top: 255px;
+  left: 775px;
+  background-image: url(assets/menu.png);
+}
+.custom .start::after { background-image: url(assets/menu-pressed.png); }
+
+/* ---------- Gatillos y bumpers: no hay hueco en el diseño original ---------- */
+.custom .trigger,
+.custom .bumper,
+.custom .quadrant {
+  opacity: 0;
+}
